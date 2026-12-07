@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Софья и Кирилл — свадьба 10 июля 2027</title>
+<style>
+  :root{
+    --bg:#faf6ef;
+    --surface:#ffffff;
+    --ink:#3b322c;
+    --muted:#8a7c72;
+    --accent:#9d8a6f;
+    --accent-soft:#e8ddcc;
+    --line:#e3d9c9;
+    --sp-1:12px; --sp-2:24px; --sp-3:40px; --sp-4:72px;
+    --content:720px;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:18px;
+    line-height:1.65;
+  }
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  header{
+    text-align:center;
+    padding:var(--sp-4) var(--sp-2) var(--sp-3);
+    background:
+      radial-gradient(circle at 15% 20%, rgba(157,138,111,.14), transparent 42%),
+      radial-gradient(circle at 85% 80%, rgba(157,138,111,.12), transparent 46%),
+      var(--bg);
+  }
+  header .overline{
+    font-family:inherit;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:13px;
+    color:var(--muted);
+    margin:0 0 var(--sp-2);
+  }
+  h1{
+    font-weight:400;
+    font-size:clamp(44px,9vw,84px);
+    line-height:1.05;
+    margin:0 0 var(--sp-1);
+    letter-spacing:.02em;
+  }
+  h1 .amp{color:var(--accent);font-style:italic}
+  header .date{
+    font-size:clamp(19px,3vw,24px);
+    color:var(--muted);
+    margin:0;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:var(--sp-3) auto 0;max-width:280px;color:var(--accent);
+  }
+  .divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
+  .divider svg{width:16px;height:16px;flex:none}
+  main{max-width:var(--content);margin:0 auto;padding:0 var(--sp-2) var(--sp-4)}
+  section{margin-top:var(--sp-4)}
+  h2{
+    font-weight:400;
+    font-size:clamp(26px,4vw,34px);
+    text-align:center;
+    margin:0 0 var(--sp-1);
+    letter-spacing:.03em;
+  }
+  .kicker{
+    display:block;text-align:center;
+    font-size:13px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:var(--sp-2);
+  }
+  .lead{
+    text-align:center;
+    font-size:clamp(19px,2.6vw,22px);
+    font-style:italic;
+    color:var(--muted);
+    max-width:34em;margin:0 auto;
+  }
+  p{margin:0 0 var(--sp-2)}
+  .count-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:var(--sp-3) var(--sp-2);
+    text-align:center;
+    box-shadow:0 10px 30px rgba(59,50,44,.05);
+  }
+  .count-card .big-date{
+    font-size:clamp(40px,7vw,64px);
+    line-height:1.1;
+    margin:0;
+    color:var(--ink);
+  }
+  .count-card .big-date .amp{color:var(--accent)}
+  .count-card .weekday{
+    color:var(--muted);letter-spacing:.2em;text-transform:uppercase;
+    font-size:13px;margin-top:var(--sp-1);
+  }
+  .timeline{list-style:none;margin:var(--sp-2) auto 0;padding:0;max-width:520px}
+  .timeline li{
+    display:flex;gap:var(--sp-2);align-items:baseline;
+    padding:var(--sp-2) 0;border-bottom:1px solid var(--line);
+  }
+  .timeline li:last-child{border-bottom:none}
+  .timeline .time{
+    font-variant-numeric:tabular-nums;
+    color:var(--accent);
+    min-width:5.2em;
+    letter-spacing:.06em;
+  }
+  .timeline .tbc{color:var(--muted);font-style:italic}
+  .venue{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-3) var(--sp-2)}
+  .venue p{text-align:center;margin:0}
+  .rsvp{text-align:center}
+  .rsvp-note{color:var(--muted);font-style:italic}
+  .quote{
+    margin:var(--sp-4) auto 0;
+    max-width:28em;
+    text-align:center;
+    font-style:italic;
+    color:var(--muted);
+    font-size:20px;
+  }
+  footer{
+    text-align:center;
+    padding:var(--sp-3) var(--sp-2) var(--sp-4);
+    color:var(--muted);
+    font-size:14px;
+  }
+  footer .names{font-size:22px;color:var(--ink);font-style:italic;margin-bottom:var(--sp-1)}
+  footer a{color:var(--muted)}
+  @media (max-width:560px){
+    body{font-size:17px}
+    .timeline li{flex-direction:column;gap:4px}
+  }
+  @media print{
+    header{padding-top:var(--sp-3)}
+    .count-card,.venue{box-shadow:none}
+    section{margin-top:var(--sp-3)}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="overline">Приглашение на свадьбу</p>
+  <h1>Софья <span class="amp">&amp;</span> Кирилл</h1>
+  <p class="date">10 июля 2027</p>
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="invite-title">
+    <h2 id="invite-title">Мы женимся!</h2>
+    <span class="kicker sans">с улыбкой и радостью</span>
+    <p class="lead">Счастливы сообщить вам самую важную новость: летом 2027 года мы станем семьёй. Этот день будет по-настоящему тёплым только с вами рядом — приходите разделить с нами праздник.</p>
+  </section>
+  <section aria-labelledby="date-title">
+    <span class="kicker sans">когда</span>
+    <h2 id="date-title">Дата торжества</h2>
+    <div class="count-card">
+      <p class="big-date">10 <span class="amp">·</span> 07 <span class="amp">·</span> 2027</p>
+      <p class="weekday sans">суббота</p>
+    </div>
+  </section>
+  <section aria-labelledby="program-title">
+    <span class="kicker sans">как пройдёт день</span>
+    <h2 id="program-title">Программа дня</h2>
+    <ul class="timeline">
+      <li><span class="time">15:00</span><span>Сбор гостей</span></li>
+      <li><span class="time">16:00</span><span>Церемония</span></li>
+      <li><span class="time">18:00</span><span>Банкет и праздник</span></li>
+    </ul>
+  </section>
+  <section aria-labelledby="place-title">
+    <span class="kicker sans">где</span>
+    <h2 id="place-title">Место проведения</h2>
+    <div class="venue">
+      <p>Ипподромская, 15<br>Как только всё будет окончательно оформлено, мы обязательно напишем вам и подскажем, как добраться.</p>
+    </div>
+  </section>
+  <section class="rsvp" aria-labelledby="rsvp-title">
+    <span class="kicker sans">пожалуйста, ответьте</span>
+    <h2 id="rsvp-title">Подтвердите присутствие</h2>
+    <p class="lead">Будем очень рады, если вы дадите ответ заранее — это поможет нам всё подготовить наилучшим образом.</p>
+    <p class="rsvp-note">Сообщите о своём решении Софье или Кириллу — любым удобным способом: личным сообщением или позвонив.</p>
+  </section>
+  <p class="quote">«Всё, что я делаю, и всё, что я когда-либо мечтал сделать, имеет смысл только рядом с тобой» — повод, чтобы приглашать только самых близких.</p>
+</main>
+<footer>
+  <p class="names">Софья &amp; Кирилл</p>
+  <p>10 июля 2027 · Новосибирск</p>
+</footer>
+</body>
+</html>
