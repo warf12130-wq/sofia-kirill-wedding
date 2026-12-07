@@ -1,208 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Софья и Кирилл — свадьба 10 июля 2027</title>
-<style>
-  :root{
-    --bg:#faf6ef;
-    --surface:#ffffff;
-    --ink:#3b322c;
-    --muted:#8a7c72;
-    --accent:#9d8a6f;
-    --accent-soft:#e8ddcc;
-    --line:#e3d9c9;
-    --sp-1:12px; --sp-2:24px; --sp-3:40px; --sp-4:72px;
-    --content:720px;
-    --radius:14px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:18px;
-    line-height:1.65;
-  }
-  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  a{color:var(--accent)}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-  header{
-    text-align:center;
-    padding:var(--sp-4) var(--sp-2) var(--sp-3);
-    background:
-      radial-gradient(circle at 15% 20%, rgba(157,138,111,.14), transparent 42%),
-      radial-gradient(circle at 85% 80%, rgba(157,138,111,.12), transparent 46%),
-      var(--bg);
-  }
-  header .overline{
-    font-family:inherit;
-    letter-spacing:.28em;
-    text-transform:uppercase;
-    font-size:13px;
-    color:var(--muted);
-    margin:0 0 var(--sp-2);
-  }
-  h1{
-    font-weight:400;
-    font-size:clamp(44px,9vw,84px);
-    line-height:1.05;
-    margin:0 0 var(--sp-1);
-    letter-spacing:.02em;
-  }
-  h1 .amp{color:var(--accent);font-style:italic}
-  header .date{
-    font-size:clamp(19px,3vw,24px);
-    color:var(--muted);
-    margin:0;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-  }
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:14px;
-    margin:var(--sp-3) auto 0;max-width:280px;color:var(--accent);
-  }
-  .divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
-  .divider svg{width:16px;height:16px;flex:none}
-  main{max-width:var(--content);margin:0 auto;padding:0 var(--sp-2) var(--sp-4)}
-  section{margin-top:var(--sp-4)}
-  h2{
-    font-weight:400;
-    font-size:clamp(26px,4vw,34px);
-    text-align:center;
-    margin:0 0 var(--sp-1);
-    letter-spacing:.03em;
-  }
-  .kicker{
-    display:block;text-align:center;
-    font-size:13px;letter-spacing:.26em;text-transform:uppercase;
-    color:var(--accent);margin-bottom:var(--sp-2);
-  }
-  .lead{
-    text-align:center;
-    font-size:clamp(19px,2.6vw,22px);
-    font-style:italic;
-    color:var(--muted);
-    max-width:34em;margin:0 auto;
-  }
-  p{margin:0 0 var(--sp-2)}
-  .count-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:var(--sp-3) var(--sp-2);
-    text-align:center;
-    box-shadow:0 10px 30px rgba(59,50,44,.05);
-  }
-  .count-card .big-date{
-    font-size:clamp(40px,7vw,64px);
-    line-height:1.1;
-    margin:0;
-    color:var(--ink);
-  }
-  .count-card .big-date .amp{color:var(--accent)}
-  .count-card .weekday{
-    color:var(--muted);letter-spacing:.2em;text-transform:uppercase;
-    font-size:13px;margin-top:var(--sp-1);
-  }
-  .timeline{list-style:none;margin:var(--sp-2) auto 0;padding:0;max-width:520px}
-  .timeline li{
-    display:flex;gap:var(--sp-2);align-items:baseline;
-    padding:var(--sp-2) 0;border-bottom:1px solid var(--line);
-  }
-  .timeline li:last-child{border-bottom:none}
-  .timeline .time{
-    font-variant-numeric:tabular-nums;
-    color:var(--accent);
-    min-width:5.2em;
-    letter-spacing:.06em;
-  }
-  .timeline .tbc{color:var(--muted);font-style:italic}
-  .venue{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-3) var(--sp-2)}
-  .venue p{text-align:center;margin:0}
-  .rsvp{text-align:center}
-  .rsvp-note{color:var(--muted);font-style:italic}
-  .quote{
-    margin:var(--sp-4) auto 0;
-    max-width:28em;
-    text-align:center;
-    font-style:italic;
-    color:var(--muted);
-    font-size:20px;
-  }
-  footer{
-    text-align:center;
-    padding:var(--sp-3) var(--sp-2) var(--sp-4);
-    color:var(--muted);
-    font-size:14px;
-  }
-  footer .names{font-size:22px;color:var(--ink);font-style:italic;margin-bottom:var(--sp-1)}
-  footer a{color:var(--muted)}
-  @media (max-width:560px){
-    body{font-size:17px}
-    .timeline li{flex-direction:column;gap:4px}
-  }
-  @media print{
-    header{padding-top:var(--sp-3)}
-    .count-card,.venue{box-shadow:none}
-    section{margin-top:var(--sp-3)}
-    a{color:inherit;text-decoration:none}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Софья и Кирилл — Свадьба 10 июля 2027</title>
+  <style>
+    :root { --gold: #b8860b; --cream: #fdf6e3; --dark: #2c2c2c; --white: #ffffff; --light-gray: #f5f5f0; --shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Georgia', serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+    .header { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; background: linear-gradient(135deg, var(--cream) 0%, #fff 50%, var(--cream) 100%); padding: 2rem; }
+    .header::before { content: ''; position: absolute; inset: 20px; border: 1px solid var(--gold); pointer-events: none; }
+    .couple-names { font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 300; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .couple-names .amp { color: var(--gold); font-style: italic; margin: 0 0.3em; }
+    .wedding-date { font-size: clamp(1rem, 3vw, 1.5rem); color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 2rem; }
+    .invitation-text { font-size: clamp(0.9rem, 2vw, 1.1rem); font-style: italic; color: #666; max-width: 500px; line-height: 1.8; }
+    .scroll-down { position: absolute; bottom: 40px; width: 24px; height: 24px; border-right: 1px solid var(--gold); border-bottom: 1px solid var(--gold); transform: rotate(45deg); animation: bounce 2s infinite; }
+    @keyframes bounce { 0%, 100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(10px); } }
+    .countdown-section { padding: 80px 20px; background: var(--white); text-align: center; }
+    .section-title { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 300; letter-spacing: 0.15em; margin-bottom: 40px; position: relative; display: inline-block; }
+    .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 40px; height: 2px; background: var(--gold); }
+    .countdown { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .countdown-item { background: var(--light-gray); border-radius: 8px; padding: 30px 20px; min-width: 120px; border: 1px solid #eee; }
+    .countdown-number { font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .countdown-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.2em; color: #888; margin-top: 10px; }
+    .program-section { padding: 80px 20px; background: var(--cream); }
+    .program-container { max-width: 600px; margin: 0 auto; }
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 1px; background: var(--gold); }
+    .timeline-item { position: relative; padding: 20px 0; }
+    .timeline-item::before { content: ''; position: absolute; left: -34px; top: 28px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+    .timeline-time { font-size: 0.9rem; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 5px; }
+    .timeline-event { font-size: 1.2rem; font-weight: 300; }
+    .venue-section { padding: 80px 20px; background: var(--white); }
+    .venue-card { max-width: 500px; margin: 0 auto; background: var(--cream); border-radius: 12px; padding: 50px 40px; text-align: center; box-shadow: var(--shadow); border: 1px solid #eee; }
+    .venue-name { font-size: 1.8rem; font-weight: 300; margin-bottom: 15px; }
+    .venue-address { color: #666; line-height: 1.6; margin-bottom: 20px; }
+    .metro-info { font-size: 0.9rem; color: #888; font-style: italic; }
+    .gallery-section { padding: 80px 20px; background: var(--cream); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+    .gallery-item { aspect-ratio: 4/5; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .rsvp-section { padding: 80px 20px; background: var(--white); text-align: center; }
+    .rsvp-text { max-width: 500px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8; color: #666; }
+    .footer { padding: 60px 20px; background: var(--dark); color: var(--white); text-align: center; }
+    .footer .heart { color: var(--gold); font-size: 1.5rem; margin-top: 20px; }
+    @media (max-width: 600px) { .countdown-item { min-width: 100px; padding: 20px 15px; } .countdown-number { font-size: 2.2rem; } .venue-card { padding: 40px 25px; } }
+  </style>
 </head>
 <body>
-<header>
-  <p class="overline">Приглашение на свадьбу</p>
-  <h1>Софья <span class="amp">&amp;</span> Кирилл</h1>
-  <p class="date">10 июля 2027</p>
-  <div class="divider" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg>
-  </div>
-</header>
-<main>
-  <section aria-labelledby="invite-title">
-    <h2 id="invite-title">Мы женимся!</h2>
-    <span class="kicker sans">с улыбкой и радостью</span>
-    <p class="lead">Счастливы сообщить вам самую важную новость: летом 2027 года мы станем семьёй. Этот день будет по-настоящему тёплым только с вами рядом — приходите разделить с нами праздник.</p>
-  </section>
-  <section aria-labelledby="date-title">
-    <span class="kicker sans">когда</span>
-    <h2 id="date-title">Дата торжества</h2>
-    <div class="count-card">
-      <p class="big-date">10 <span class="amp">·</span> 07 <span class="amp">·</span> 2027</p>
-      <p class="weekday sans">суббота</p>
+  <header class="header">
+    <h1 class="couple-names">Софья <span class="amp">&amp;</span> Кирилл</h1>
+    <p class="wedding-date">10 июля 2027</p>
+    <p class="invitation-text">Мы счастливы пригласить вас на нашу свадьбу — самый важный день в нашей жизни. Будем ждать вас!</p>
+    <div class="scroll-down"></div>
+  </header>
+  <section class="countdown-section">
+    <h2 class="section-title">До свадьбы осталось</h2>
+    <div class="countdown" id="countdown">
+      <div class="countdown-item"><div class="countdown-number" id="days">--</div><div class="countdown-label">Дней</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="hours">--</div><div class="countdown-label">Часов</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="minutes">--</div><div class="countdown-label">Минут</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="seconds">--</div><div class="countdown-label">Секунд</div></div>
     </div>
   </section>
-  <section aria-labelledby="program-title">
-    <span class="kicker sans">как пройдёт день</span>
-    <h2 id="program-title">Программа дня</h2>
-    <ul class="timeline">
-      <li><span class="time">15:00</span><span>Сбор гостей</span></li>
-      <li><span class="time">16:00</span><span>Церемония</span></li>
-      <li><span class="time">18:00</span><span>Банкет и праздник</span></li>
-    </ul>
-  </section>
-  <section aria-labelledby="place-title">
-    <span class="kicker sans">где</span>
-    <h2 id="place-title">Место проведения</h2>
-    <div class="venue">
-      <p>Ипподромская, 15<br>Как только всё будет окончательно оформлено, мы обязательно напишем вам и подскажем, как добраться.</p>
+  <section class="program-section">
+    <div class="program-container">
+      <h2 class="section-title" style="display:block; text-align:center; margin-bottom:50px;">Программа дня</h2>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-time">14:30</div><div class="timeline-event">Церемония — заключение брака</div></div>
+        <div class="timeline-item"><div class="timeline-time">18:00</div><div class="timeline-event">Банкет и праздник</div></div>
+      </div>
     </div>
   </section>
-  <section class="rsvp" aria-labelledby="rsvp-title">
-    <span class="kicker sans">пожалуйста, ответьте</span>
-    <h2 id="rsvp-title">Подтвердите присутствие</h2>
-    <p class="lead">Будем очень рады, если вы дадите ответ заранее — это поможет нам всё подготовить наилучшим образом.</p>
-    <p class="rsvp-note">Сообщите о своём решении Софье или Кириллу — любым удобным способом: личным сообщением или позвонив.</p>
+  <section class="venue-section">
+    <h2 class="section-title" style="display:block; text-align:center; margin-bottom:50px;">Место проведения</h2>
+    <div class="venue-card">
+      <h3 class="venue-name">Белый зал «Лофт на Ипподромской»</h3>
+      <p class="venue-address">Новосибирск, ул. Ипподромская, 15, 1 этаж</p>
+      <p class="metro-info">Ближайшая станция метро — «Площадь Ленина»</p>
+    </div>
   </section>
-  <p class="quote">«Всё, что я делаю, и всё, что я когда-либо мечтал сделать, имеет смысл только рядом с тобой» — повод, чтобы приглашать только самых близких.</p>
-</main>
-<footer>
-  <p class="names">Софья &amp; Кирилл</p>
-  <p>10 июля 2027 · Новосибирск</p>
-</footer>
+  <section class="gallery-section">
+    <h2 class="section-title" style="display:block; text-align:center; margin-bottom:50px;">Галерея</h2>
+    <div class="gallery">
+      <div class="gallery-item"><img src="https://picsum.photos/seed/wedding1/400/500" alt="Фотография свадьбы"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/wedding2/400/500" alt="Фотография свадьбы"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/wedding3/400/500" alt="Фотография свадьбы"></div>
+    </div>
+  </section>
+  <section class="rsvp-section">
+    <h2 class="section-title" style="display:block; text-align:center; margin-bottom:50px;">Подтвердите участие</h2>
+    <p class="rsvp-text">Мы будем рады видеть вас на нашем празднике! Пожалуйста, подтвердите своё присутствие, написав нам в личные сообщения или позвонив по телефону. Ждём вас!</p>
+  </section>
+  <footer class="footer">
+    <h1 class="couple-names">Софья <span class="amp">&amp;</span> Кирилл</h1>
+    <p class="wedding-date">10 июля 2027</p>
+    <div class="heart">♥</div>
+  </footer>
+  <script>
+    const weddingDate = new Date('2027-07-10T14:30:00').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+      } else {
+        document.getElementById('countdown').innerHTML = '<p style="font-size:1.5rem; color: var(--gold);">Это наш день! 🎉</p>';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
 </body>
 </html>
